@@ -1,12 +1,13 @@
 services:
   fastapi:
     build:
+      context: .
       dockerfile: ./app/Dockerfile
     container_name: fastapi
 
   caddy:
     container_name: caddy
-    image: caddy:2.11.2-alpine
+    image: docker.io/caddy:2.11.2-alpine
     ports:
       - "80:80"
     volumes:
